@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050514;
+  color: #f4f4f8;
+}
+
+/* Octagonal neon frame like the hero logo placeholder in the design */
+.neon-octagon {
+  clip-path: polygon(
+    12% 0%, 88% 0%, 100% 12%, 100% 88%,
+    88% 100%, 12% 100%, 0% 88%, 0% 12%
+  );
+}
+
+.neon-octagon-border {
+  position: relative;
+}
+.neon-octagon-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  clip-path: polygon(
+    12% 0%, 88% 0%, 100% 12%, 100% 88%,
+    88% 100%, 12% 100%, 0% 88%, 0% 12%
+  );
+  background: linear-gradient(135deg, #ff2fb0, #22d3ee);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff2fb0, #22d3ee);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b24;
+}
+
+.price-strike {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
